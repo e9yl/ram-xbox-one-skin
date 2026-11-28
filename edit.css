@@ -1,15 +1,32 @@
-/* Ram Re:Zero — Xbox One GamePad Viewer edit skin */
-/* Replace the image URL below with the raw GitHub URL for ram-xbox-one-skin.png */
-.controller.edit {
-  background: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/ram-xbox-one-skin.png") center center / contain no-repeat !important;
+/* Ram / Re:Zero Xbox One overlay for GamePad Viewer.
+   Keep the built-in Xbox skin as the base, then place the transparent Ram artwork
+   above the body and below the live controls. */
+.edit {
+  position: relative !important;
 }
-.controller.edit .button,
-.controller.edit .stick,
-.controller.edit .dpad,
-.controller.edit .trigger,
-.controller.edit .bumper,
-.controller.edit .back,
-.controller.edit .start {
-  position: relative;
-  z-index: 2;
+
+.edit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/ram-xbox-one-skin.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Keep the interactive controls above the artwork. */
+.edit .button,
+.edit .stick,
+.edit .dpad,
+.edit .trigger,
+.edit .bumper,
+.edit .back,
+.edit .start,
+.edit [data-name] {
+  position: relative !important;
+  z-index: 3 !important;
 }
