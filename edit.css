@@ -1,0 +1,15 @@
+/* Ram Re:Zero — Xbox One GamePad Viewer edit skin */
+/* Replace the image URL below with the raw GitHub URL for ram-xbox-one-skin.png */
+.controller.edit {
+  background: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/ram-xbox-one-skin.png") center center / contain no-repeat !important;
+}
+.controller.edit .button,
+.controller.edit .stick,
+.controller.edit .dpad,
+.controller.edit .trigger,
+.controller.edit .bumper,
+.controller.edit .back,
+.controller.edit .start {
+  position: relative;
+  z-index: 2;
+}
