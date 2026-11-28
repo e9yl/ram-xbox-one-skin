@@ -1,10 +1,75 @@
-/* Ram / Re:Zero Xbox One skin for GamePad Viewer.
-   Put the artwork on the controller BODY itself, not in an overlay pseudo-element.
-   This keeps GamePad Viewer's live buttons, sticks and D-pad above the artwork. */
+/* Ram / Re:Zero — Xbox One GamePad Viewer edit skin.
+   Keeps GamePad Viewer's original live control elements and their positions.
+   Uses the uploaded artwork as the body background and button images as the
+   backgrounds of the existing interactive controls. */
 
+/* Controller artwork */
 .controller.edit {
   background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/ram-xbox-one-skin.png") !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
   background-size: 100% 100% !important;
+}
+
+/* ABXY: keep the original GamePad Viewer button elements and positions. */
+.edit .button.a {
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/button_A.png") !important;
+}
+.edit .button.b {
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/button_B.png") !important;
+}
+.edit .button.x {
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/button_X.png") !important;
+}
+.edit .button.y {
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/button_Y.png") !important;
+}
+
+.edit .button.a,
+.edit .button.b,
+.edit .button.x,
+.edit .button.y {
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  background-color: transparent !important;
+}
+
+/* Visual feedback remains tied to the live pressed state. */
+.edit .button.pressed {
+  filter: brightness(1.35) drop-shadow(0 0 5px rgba(255, 75, 180, 0.8));
+}
+
+/* D-pad base image; directional child elements still report live presses. */
+.edit .dpad {
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/dpad.png") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+}
+.edit .face {
+  background-image: none !important;
+}
+.edit .face.pressed {
+  background: rgba(255, 75, 180, 0.28) !important;
+  border-radius: 7px;
+  filter: brightness(1.2);
+}
+
+/* View and Menu use their original interactive GamePad Viewer elements. */
+.edit .back {
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/view_button.png") !important;
+}
+.edit .start {
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/menu_button.png") !important;
+}
+.edit .back,
+.edit .start {
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+}
+.edit .back.pressed,
+.edit .start.pressed {
+  filter: brightness(1.4) drop-shadow(0 0 4px rgba(255, 75, 180, 0.75));
 }
