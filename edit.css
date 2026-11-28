@@ -1,44 +1,10 @@
-/* Ram / Re:Zero skin overlay for GamePad Viewer (Edit CSS URL).
-   Important: do not change the position mode of the live controls.
-   The classic Xbox skin uses absolute positioning for its control groups. */
+/* Ram / Re:Zero Xbox One skin for GamePad Viewer.
+   Put the artwork on the controller BODY itself, not in an overlay pseudo-element.
+   This keeps GamePad Viewer's live buttons, sticks and D-pad above the artwork. */
 
-.edit {
-  position: relative !important;
-  isolation: isolate;
-}
-
-/* Artwork layer: transparent regions reveal the original skin beneath it. */
-.edit::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/ram-xbox-one-skin.png");
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Raise the original GPV control groups above the artwork without changing
-   their existing absolute positioning or dimensions. */
-.edit .abxy,
-.edit .sticks,
-.edit .dpad,
-.edit .arrows,
-.edit .triggers,
-.edit .bumpers,
-.edit .touchpad,
-.edit .button,
-.edit .stick,
-.edit .face,
-.edit .trigger,
-.edit .bumper,
-.edit .back,
-.edit .start,
-.edit .meta,
-.edit .home,
-.edit .guide,
-.edit .xbox-logo {
-  z-index: 10 !important;
+.controller.edit {
+  background-image: url("https://raw.githubusercontent.com/e9yl/ram-xbox-one-skin/main/ram-xbox-one-skin.png") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
 }
